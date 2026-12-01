@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Agentation } from "agentation";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
+import { MdsSearch } from "./mds-search";
 import { initShowcase } from "./showcase";
 import { GraystoneExperience, GRAYSTONE_PAGES, VarsitySignalStyleGuidePage } from "./graystone";
 import { GraystoneIconHome } from "./graystone-icons";
@@ -19,12 +20,14 @@ const MDS_PAGES = [
   "mds",
   "mds-foundations",
   "mds-foundations-brand",
+  "mds-foundations-logo",
   "mds-foundations-colors",
   "mds-foundations-type",
   "mds-foundations-motifs",
   "mds-foundations-photography",
   "mds-foundations-motion",
   "mds-foundations-spacing",
+  "mds-foundations-radius",
   "mds-components",
   "mds-patterns",
   "mds-resources",
@@ -147,10 +150,7 @@ function getPageFromHash() {
     return "varsity-signal-style-guide";
   }
   if (normalized === "maxpreps-design-system" || normalized === "mds") {
-    return "mds-foundations-brand";
-  }
-  if (normalized === "mds-foundations") {
-    return "mds-foundations-brand";
+    return "mds-foundations";
   }
   return ALL_PAGES.find((item) => item.toLowerCase() === normalized) ?? "index";
 }
@@ -984,9 +984,8 @@ function SystemPage() {
               </div>
 
               <p className="system-hero__subcopy">Built for every team, designed for every fan.</p>
-              <a className="system-dashboard-link" href={`${baseUrl}projects/design-system-dashboard/`}>
-                <span>Open design system dashboard</span>
-                <FontAwesomeIcon icon={faArrowUpRightFromSquare} aria-hidden="true" />
+              <a className="system-dashboard-link" href="#mds-foundations">
+                <span>Explore the design system</span>
               </a>
             </div>
           </div>
@@ -1262,7 +1261,7 @@ function ProjectsPage({ onOpenProject }) {
       title: "MaxPreps Design System (MDS)",
       meta: "Design system",
       description: "A product design system hub for foundations, components, patterns, and resources across MaxPreps experiences.",
-      action: () => onOpenProject("mds-foundations-brand"),
+      action: () => onOpenProject("mds-foundations"),
     },
     {
       title: "MaxPreps GameDay Rush",
@@ -1664,8 +1663,7 @@ function VarsitySignalProjectShell({ currentPage, onNavigate, onExit }) {
 
 const MDS_PROJECT_NAV = [
   {
-    id: "mds-foundations-brand",
-    match: "mds-foundations",
+    id: "mds-foundations",
     title: "Foundations",
     eyebrow: "Tokens",
     description: "Color, type, spacing, elevation, iconography, and accessibility rules for every MaxPreps product surface.",
@@ -1686,20 +1684,22 @@ const MDS_PROJECT_NAV = [
   {
     id: "mds-resources",
     title: "Resources",
-    comingSoon: true,
     eyebrow: "Adoption",
     description: "Libraries, governance, contribution paths, migration checklists, and implementation references.",
   },
 ];
 
 const MDS_FOUNDATION_NAV = [
+  { id: "mds-foundations", title: "Overview", eyebrow: "Foundations" },
   { id: "mds-foundations-brand", title: "Brand", eyebrow: "Identity" },
+  { id: "mds-foundations-logo", title: "Logo", eyebrow: "Wordmark icon assets trademark" },
   { id: "mds-foundations-colors", title: "Colors", eyebrow: "Palette" },
   { id: "mds-foundations-type", title: "Type", eyebrow: "Typography" },
+  { id: "mds-foundations-spacing", title: "Spacing", eyebrow: "Layout" },
+  { id: "mds-foundations-radius", title: "Radius", eyebrow: "Shape" },
   { id: "mds-foundations-motifs", title: "Motifs + Textures", eyebrow: "Visual system" },
   { id: "mds-foundations-photography", title: "Photography", eyebrow: "Image style" },
   { id: "mds-foundations-motion", title: "Motion", eyebrow: "Behavior", comingSoon: true },
-  { id: "mds-foundations-spacing", title: "Spacing", eyebrow: "Layout", comingSoon: true },
 ];
 
 const MDS_MAXPREPS_LOGOS = [
@@ -1718,36 +1718,29 @@ const MDS_MAXPREPS_LOGOS = [
 ];
 
 const MDS_BRAND_COLORS = [
-  { name: "MaxPreps Red", hex: "#E10500", note: "Brand, live states, and primary action." },
-  { name: "White", hex: "#FFFFFF", note: "Logo reversal, product surfaces, and contrast." },
-  { name: "Black", hex: "#000000", note: "Core mark, text, and high-contrast UI." },
+  { name: "MaxPreps Red", hex: "#E10500", note: "Primary brand red." },
+  { name: "Dark Theme Red", hex: "#FF241F", note: "Brand red for dark surfaces." },
+  { name: "White", hex: "#FFFFFF", note: "Light mark and on-brand foreground." },
+  { name: "Black", hex: "#1A1A1A", note: "Dark mark and strong foreground." },
 ];
 
 const MDS_UI_COLOR_STEPS = ["0", "5", "10", "20", "30", "40", "50", "60", "70", "80", "90", "95", "100"];
 
 const MDS_UI_PALETTES = [
   {
-    id: "neutral",
-    label: "Neutral",
-    usage: "Default black, white, gray, text, and utility surface scale.",
+    id: "gray",
+    label: "Gray",
+    usage: "Theme-aware surfaces, text, borders, and neutral controls. The scale inverts in dark mode.",
     values: {
-      0: "#FDFDFD", 5: "#FBFBFB", 10: "#FAFAFA", 20: "#F2F2F2", 30: "#EDEDED", 40: "#DADADA", 50: "#C2C2C2", 60: "#ACACAC", 70: "#8D8D8D", 80: "#6E6E6E", 90: "#3F3F3F", 95: "#2D2D2D", 100: "#1A1A1A",
-    },
-  },
-  {
-    id: "warm",
-    label: "Warm",
-    usage: "Default product canvas, text, borders, and quiet surfaces.",
-    values: {
-      0: "#FEFDFC", 5: "#FCFBF9", 10: "#FBFAF8", 20: "#F3F0ED", 30: "#EEE9E5", 40: "#DCD6D1", 50: "#C7C0B9", 60: "#B0A8A1", 70: "#928A84", 80: "#756C66", 90: "#4B443F", 95: "#342D29", 100: "#211B18",
+      0: "#FDFDFD", 5: "#FBFBFB", 10: "#FAFAFA", 20: "#F2F2F2", 30: "#EDEDED", 40: "#DADADA", 50: "#C2C2C2", 60: "#ACACAC", 70: "#6E6E6E", 80: "#565656", 90: "#3F3F3F", 95: "#2D2D2D", 100: "#1A1A1A",
     },
   },
   {
     id: "red",
     label: "Red",
-    usage: "Brand thread, live urgency, and primary action.",
+    usage: "Danger states and red status roles. The published DSM uses a separate semantic brand fill for controls.",
     values: {
-      0: "#FFFBFB", 5: "#FFF9F9", 10: "#FFF7F7", 20: "#F9DEDD", 30: "#F4B7B4", 40: "#EE8882", 50: "#E95C53", 60: "#E53328", 70: "#E10500", 80: "#C80000", 90: "#A80000", 95: "#930000", 100: "#7D0000",
+      10: "#FAE7E6", 20: "#F3B7B5", 30: "#EE8882", 40: "#F34545", 50: "#FC0404", 60: "#C80000", 70: "#A80000", 80: "#880000", 90: "#680000",
     },
   },
   {
@@ -1755,7 +1748,7 @@ const MDS_UI_PALETTES = [
     label: "Blue",
     usage: "Links, information states, and secondary product emphasis.",
     values: {
-      0: "#FAFCFF", 5: "#F8FAFF", 10: "#F5F8FF", 20: "#D7E3FA", 30: "#AFC7F6", 40: "#7EA6F7", 50: "#4E84F7", 60: "#2A6BE8", 70: "#0D55D9", 80: "#004ACE", 90: "#0036B5", 95: "#002EAA", 100: "#00259E",
+      10: "#DBE5FA", 20: "#ADC6F8", 30: "#7EA6F7", 40: "#518BF4", 50: "#266DF0", 60: "#0D55D9", 70: "#0036B5", 80: "#083587", 90: "#062763",
     },
   },
   {
@@ -1763,23 +1756,15 @@ const MDS_UI_PALETTES = [
     label: "Green",
     usage: "Positive states, availability, and success confirmation.",
     values: {
-      0: "#FBFFFC", 5: "#F9FFFB", 10: "#F7FFF9", 20: "#D7F3DE", 30: "#B2ECBF", 40: "#84E59D", 50: "#52DB7A", 60: "#1FCC66", 70: "#0DBD5A", 80: "#089F4B", 90: "#067F3C", 95: "#056F35", 100: "#045E2D",
+      10: "#F0FBF4", 20: "#BBEFCD", 30: "#84E59D", 40: "#41E78B", 50: "#0DDA68", 60: "#089F4B", 70: "#067F3C", 80: "#055E2C", 90: "#033E1D",
     },
   },
   {
-    id: "orange",
-    label: "Orange",
-    usage: "Warm emphasis, alerts adjacent to warnings, and sports-energy accents.",
+    id: "amber",
+    label: "Amber",
+    usage: "Warning states and warm semantic emphasis.",
     values: {
-      0: "#FFFBF8", 5: "#FFF8F2", 10: "#FFF0E8", 20: "#FBD8C6", 30: "#F7B48E", 40: "#EF884E", 50: "#E65C22", 60: "#D5350B", 70: "#BF2F0A", 80: "#A92909", 90: "#841F07", 95: "#661806", 100: "#4A1104",
-    },
-  },
-  {
-    id: "yellow",
-    label: "Yellow",
-    usage: "Highlights, warnings, and achievement moments.",
-    values: {
-      0: "#F9F3DE", 5: "#F5EDCE", 10: "#F2E7BD", 20: "#F2DD8A", 30: "#F2CE3F", 40: "#F2BE2C", 50: "#EBAA17", 60: "#CC9618", 70: "#996C05", 80: "#805804", 90: "#593C00", 95: "#422C00", 100: "#2B1C00",
+      10: "#FCF7F2", 20: "#F9E7D9", 30: "#F3C29E", 40: "#F39E5C", 50: "#F77917", 60: "#C85A05", 70: "#833904", 80: "#5E2A02", 90: "#391A01",
     },
   },
 ];
@@ -1941,31 +1926,41 @@ const MDS_BUTTON_OVERVIEW = [
 ];
 
 const MDS_PAGE_CONTENT = {
+  "mds-foundations": {
+    title: "Foundations",
+    intro: "Start here to apply the MaxPreps identity and the shared styles and tokens behind its product interfaces.",
+    sections: [],
+  },
   "mds-foundations-brand": {
     title: "Brand",
-    intro: "The identity layer for MDS: a MaxPreps ecosystem that feels authoritative, trustworthy, and unmistakably sports-native.",
+    intro: "How MaxPreps expresses its identity in the product, from the language we use to the way we make room for school pride.",
     sections: [
       {
         id: "brand-position",
-        title: "Position",
-        kicker: "System promise",
+        title: "Positioning",
         body: "MaxPreps should feel like the trusted source for every team, athlete, score, schedule, ranking, and local sports moment.",
         items: ["Trusted sports authority", "Local-first context", "Clear product confidence", "Room for school pride"],
       },
       {
         id: "brand-voice",
         title: "Voice",
-        kicker: "Tone",
         body: "Language should be direct, useful, and sports-literate. Avoid hype when the user needs data, and avoid sterile UI copy when the moment deserves energy.",
         items: ["Plainspoken", "Confident", "Specific", "Moment-aware"],
       },
       {
-        id: "brand-logo",
-        title: "Logo Usage",
-        kicker: "Recognition",
-        body: "The MaxPreps mark should be present in product chrome and brand moments without competing with school identity or core task completion.",
-        items: ["Red preferred", "High-contrast lockups", "Avoid decorative distortion", "Respect clear space"],
+        id: "brand-school-identity",
+        title: "School identity",
+        body: "Use each school’s name, mascot, and colors to identify its program. Give the team its own space on contest and team pages while keeping the MaxPreps brand in the product navigation.",
+        items: ["Use the school’s canonical color", "Keep names and mascots together"],
       },
+    ],
+  },
+  "mds-foundations-logo": {
+    title: "Logo",
+    intro: "Find MaxPreps wordmarks, icons, and sub-brand lockups in red, black, and white.",
+    sections: [
+      { id: "logo-assets", title: "Logo assets" },
+      { id: "logo-usage", title: "Usage" },
     ],
   },
   "mds-foundations-colors": {
@@ -1976,7 +1971,7 @@ const MDS_PAGE_CONTENT = {
         id: "color-brand",
         title: "Brand",
         body: "The brand set is intentionally small: red, white, and black. Red is the identity thread and should stay reserved for MaxPreps, live moments, and primary action.",
-        items: ["MaxPreps Red", "White", "Black"],
+        items: ["MaxPreps Red", "Dark Theme Red", "White", "Black"],
       },
       {
         id: "color-ui",
@@ -2105,28 +2100,37 @@ const MDS_PAGE_CONTENT = {
   },
   "mds-foundations-spacing": {
     title: "Spacing",
-    intro: "Spacing and layout rules should make MaxPreps pages dense, calm, and easy to scan across desktop and mobile.",
+    intro: "A shared 12-step spacing scale runs from 4px to 128px and keeps component internals, page rhythm, and responsive layout aligned.",
     sections: [
       {
         id: "spacing-scale",
-        title: "Scale",
-        kicker: "8px grid",
-        body: "Use a predictable spacing scale so modules, controls, cards, and page gutters align across product surfaces.",
-        items: ["4", "8", "12", "16", "24", "32", "48"],
+        title: "Token scale",
+        body: "The scale includes half steps for compact controls and larger steps for page-level separation.",
+        items: ["4–24px component spacing", "32–64px section spacing", "96–128px page spacing"],
       },
       {
-        id: "spacing-density",
-        title: "Density",
-        kicker: "Sports utility",
-        body: "Schedules, rosters, rankings, and score pages need efficient density. Marketing-style spacing should not leak into workhorse product views.",
-        items: ["Dense tables", "Compact filters", "Readable rows", "No oversized product cards"],
+        id: "spacing-contract",
+        title: "Component contract",
+        body: "Buttons, fields, menus, and cards consume the shared scale instead of inventing one-off dimensions.",
+        items: ["Button heights", "Field heights", "Menu rows", "Card padding"],
+      },
+    ],
+  },
+  "mds-foundations-radius": {
+    title: "Radius",
+    intro: "Five radius tokens cover compact controls, cards, panels, and fully rounded shapes without arbitrary values.",
+    sections: [
+      {
+        id: "radius-scale",
+        title: "Token scale",
+        body: "The radius scale is deliberately short: 4px, 12px, 16px, 20px, and 100%.",
+        items: ["4px controls", "12–20px surfaces", "100% circular shapes"],
       },
       {
-        id: "spacing-responsive",
-        title: "Responsive Layout",
-        kicker: "Breakpoints",
-        body: "Layouts should preserve task flow when side rails collapse, sticky context moves, and modules stack.",
-        items: ["Fixed control sizes", "Fluid content columns", "Sticky context rails", "Mobile-first stacking"],
+        id: "radius-usage",
+        title: "Current usage",
+        body: "Cards use all five radius steps while buttons, fields, and menu rows draw from the compact end of the scale.",
+        items: ["Cards", "Buttons", "Fields", "Menus"],
       },
     ],
   },
@@ -2184,35 +2188,25 @@ const MDS_PAGE_CONTENT = {
   },
   "mds-resources": {
     title: "Resources",
-    intro: "The operating layer for adopting and maintaining MDS across design, engineering, content, and product teams.",
+    intro: "Use the live Storybook for rendered components and the source repository for package APIs, tokens, release notes, and contribution guidance.",
     sections: [
       {
-        id: "libraries",
-        title: "Design Libraries",
-        kicker: "Figma",
-        body: "Foundations, components, and templates should live as versioned Figma libraries with usage documentation next to the assets.",
-        items: ["Foundations library", "Components library", "Templates library", "Varsity Signal adjunct"],
+        id: "source-links",
+        title: "Source links",
+        body: "The source repository and published Storybook are the current engineering and rendered-documentation references.",
+        items: ["Storybook", "GitHub repository", "Latest stable release"],
       },
       {
-        id: "engineering",
-        title: "Engineering References",
-        kicker: "Implementation",
-        body: "Code references should map to production components and include API, state, accessibility, and responsive behavior notes.",
-        items: ["React component map", "Token export", "Storybook", "A11y checklist"],
+        id: "package-contract",
+        title: "Package contract",
+        body: "Components are imported from individual subpaths. The package has no root barrel and expects modern bundler module resolution.",
+        items: ["Per-component imports", "ESM only", "React 19+", "Theme CSS imported once"],
       },
       {
-        id: "governance",
-        title: "Governance",
-        kicker: "Contribution",
-        body: "MDS needs a clear intake path so teams can propose changes without fragmenting the system.",
-        items: ["Request template", "Review cadence", "Version notes", "Decision log"],
-      },
-      {
-        id: "migration",
-        title: "Migration",
-        kicker: "Adoption",
-        body: "Prioritize high-traffic surfaces first, then stabilize shared primitives before broad page-level redesign.",
-        items: ["Inventory", "Token alignment", "Component replacement", "QA signoff"],
+        id: "source-status",
+        title: "Source status",
+        body: "The reference commit and stable package release used in these docs.",
+        items: [],
       },
     ],
   },
@@ -2603,39 +2597,193 @@ function MdsComponentsContent() {
   );
 }
 
+const MDS_SPACING_TOKENS = [4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 96, 128];
+const MDS_RADIUS_TOKENS = [
+  { token: "25", value: "4px" },
+  { token: "75", value: "12px" },
+  { token: "100", value: "16px" },
+  { token: "125", value: "20px" },
+  { token: "full", value: "100%" },
+];
+
+const MDS_SOURCE = {
+  commit: "eee535e",
+  updated: "November 23, 2026",
+  release: "v0.12.0",
+  repositoryUrl: "https://github.com/playon-maxpreps/maxpreps-design-system",
+  storybookUrl: "https://stunning-dollop-2qn3o3q.pages.github.io/",
+  releaseUrl: "https://github.com/playon-maxpreps/maxpreps-design-system/releases/tag/v0.12.0",
+};
+
+function MdsTokenScaleContent({ kind }) {
+  const isRadius = kind === "radius";
+  const tokens = isRadius ? MDS_RADIUS_TOKENS : MDS_SPACING_TOKENS.map((value) => ({ token: String(value / 4 * 25), value: `${value}px`, pixels: value }));
+
+  return (
+    <div className="mds-token-page">
+      <section id={`${kind}-scale`} className="mds-token-section">
+        <div className="mds-token-section__intro">
+          <h2>{isRadius ? "Radius scale" : "Spacing scale"}</h2>
+          <p>{isRadius ? "A compact shape language for controls, cards, panels, and circular UI." : "Shared increments for control anatomy, component layout, and page-level rhythm."}</p>
+        </div>
+        <div className={`mds-token-scale mds-token-scale--${kind}`}>
+          {tokens.map((token) => (
+            <article key={token.token}>
+              <div className="mds-token-scale__visual">
+                {isRadius ? (
+                  <span style={{ borderRadius: token.value }} />
+                ) : (
+                  <span style={{ width: `${Math.max(4, token.pixels)}px` }} />
+                )}
+              </div>
+              <code>--{kind}-{token.token}</code>
+              <strong>{token.value}</strong>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id={`${kind}-${isRadius ? "usage" : "contract"}`} className="mds-token-section mds-token-section--usage">
+        <div>
+          <h2>{isRadius ? "Current usage" : "Component contract"}</h2>
+          <p>{isRadius ? "Cards consume the complete scale; controls and popup rows use the compact steps." : "Current components derive button, field, menu, and layout measurements from these tokens."}</p>
+        </div>
+        <ul>
+          {(isRadius
+            ? ["Buttons and fields use compact rounding", "Cards range from subtle to generous corners", "The full token is reserved for circular shapes"]
+            : ["Buttons: 28px, 32px, and 48px heights", "Fields: 40px, 48px, and 56px heights", "Menus: 32px, 40px, and 48px row heights"]
+          ).map((item) => <li key={item}>{item}</li>)}
+        </ul>
+      </section>
+    </div>
+  );
+}
+
+function MdsResourcesContent() {
+  const links = [
+    { title: "Design System Storybook", description: "Published DSM primitives, tokens, and interactive controls.", href: MDS_SOURCE.storybookUrl },
+    { title: "Source repository", description: "Package source, tokens, contribution rules, and CI history.", href: MDS_SOURCE.repositoryUrl },
+    { title: MDS_SOURCE.release, description: `Package release published ${MDS_SOURCE.updated}.`, href: MDS_SOURCE.releaseUrl },
+  ];
+
+  return (
+    <div className="mds-resources-page">
+      <section id="source-links" className="mds-resource-links">
+        {links.map((link) => (
+          <a key={link.title} href={link.href} target={link.href.startsWith("#") ? undefined : "_blank"} rel="noreferrer">
+            <span>
+              <strong>{link.title}</strong>
+              <p>{link.description}</p>
+            </span>
+            <FontAwesomeIcon icon={faArrowUpRightFromSquare} aria-hidden="true" />
+          </a>
+        ))}
+      </section>
+      <section id="package-contract" className="mds-resource-contract">
+        <div>
+          <h2>Package contract</h2>
+          <p>Import each component from its own published subpath. Import the theme CSS once at the app root.</p>
+        </div>
+        <pre><code>{`import { Button } from "@playon-maxpreps/dsm/Button";\nimport "@playon-maxpreps/dsm/system/theme.css";`}</code></pre>
+      </section>
+      <section id="source-status" className="mds-source-status">
+        <div><span>Playground commit</span><strong>{MDS_SOURCE.commit}</strong></div>
+        <div><span>Source updated</span><strong>{MDS_SOURCE.updated}</strong></div>
+        <div><span>Stable release</span><strong>{MDS_SOURCE.release}</strong></div>
+      </section>
+    </div>
+  );
+}
+
+function MdsFoundationsOverview() {
+  const groups = [
+    { title: "Brand identity", pages: ["mds-foundations-brand", "mds-foundations-logo"] },
+    { title: "Product styles and tokens", pages: ["mds-foundations-colors", "mds-foundations-type", "mds-foundations-spacing", "mds-foundations-radius"] },
+    { title: "Visual guidelines", pages: ["mds-foundations-motifs", "mds-foundations-photography"] },
+  ];
+  return (
+    <div className="mds-foundations-overview">
+      {groups.map(({ title, pages }) => (
+        <section key={title}>
+          <h2>{title}</h2>
+          <ul>
+            {pages.map((id) => (
+              <li key={id}>
+                <a href={`#${id}`}>{MDS_PAGE_CONTENT[id].title}</a>
+                <p>{MDS_PAGE_CONTENT[id].intro}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function MdsLogoContent() {
+  return (
+    <>
+      <section id="logo-assets" className="mds-logo-assets">
+        <h2>Logo assets</h2>
+        <div className="mds-project-overview-grid mds-project-logo-grid">
+          {MDS_MAXPREPS_LOGOS.map(({ file, theme, kind, title }) => {
+            const src = `${import.meta.env.BASE_URL}mds/logos/${file}`;
+            return (
+              <a key={file} href={src} download className={`mds-project-logo-card mds-project-logo-card--${theme} mds-project-logo-card--${kind}`} aria-label={`Download ${title} SVG`}>
+                <img src={src} alt="" />
+                <strong>{title}</strong>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+      <section id="logo-usage" className="mds-logo-assets">
+        <h2>Usage</h2>
+        <p>Use the red wordmark when it has clear contrast. Use the white lockup on dark surfaces and the black lockup when the color mark is unsuitable. Keep clear space around the artwork and preserve its proportions.</p>
+      </section>
+    </>
+  );
+}
+
+const MDS_SEARCH_ENTRIES = [
+  ...MDS_FOUNDATION_NAV.filter(({ comingSoon }) => !comingSoon).map(({ id, title, eyebrow }) => ({
+    id, title: id === "mds-foundations" ? "Foundations overview" : title,
+    group: "Foundations", terms: eyebrow + " " + MDS_PAGE_CONTENT[id].intro,
+  })),
+  { id: "mds-components", title: "Components", group: "Design system", terms: "button variants preview" },
+  { id: "mds-resources", title: "Resources", group: "Design system", terms: "storybook package repository release notes" },
+];
+
 function MdsProjectPage({ currentPage, onNavigate, onExit }) {
-  const activeId = currentPage === "mds" || currentPage === "mds-foundations" ? "mds-foundations-brand" : currentPage;
+  const project = useRef(null);
+  useEffect(() => {
+    project.current?.scrollTo({ top: 0, behavior: "instant" });
+  }, [currentPage]);
+  const activeId = currentPage === "mds" ? "mds-foundations" : currentPage;
   const activeTopId = activeId.startsWith("mds-foundations") ? "mds-foundations" : activeId;
   const page = MDS_PAGE_CONTENT[activeId] ?? MDS_PAGE_CONTENT["mds-foundations-brand"];
   const activeFoundationItem = MDS_FOUNDATION_NAV.find((item) => item.id === activeId);
   const activeTopItem = MDS_PROJECT_NAV.find((item) => (item.match ?? item.id) === activeTopId);
   const isComingSoonPage = Boolean(activeFoundationItem?.comingSoon || activeTopItem?.comingSoon);
-  const isBrandPage = activeId === "mds-foundations-brand";
+  const isFoundationsOverview = activeId === "mds-foundations";
+  const isLogoPage = activeId === "mds-foundations-logo";
+  const isResourcesPage = activeId === "mds-resources";
   const isColorsPage = activeId === "mds-foundations-colors";
   const isTypePage = activeId === "mds-foundations-type";
   const isMotifsPage = activeId === "mds-foundations-motifs";
   const isPhotographyPage = activeId === "mds-foundations-photography";
   const isComponentsPage = activeId === "mds-components";
-  const sidebarTitle = activeTopId === "mds-foundations" ? "Foundation pages" : activeTopItem?.title ?? "Sub pages";
+  const sidebarTitle = activeTopItem?.title;
   const sidebarSubPages = activeTopId === "mds-foundations"
     ? MDS_FOUNDATION_NAV
-    : [{ id: activeId, title: isComponentsPage ? "Button" : page.title, comingSoon: isComingSoonPage }];
-  const overviewItems = activeTopId === "mds-foundations"
-    ? MDS_FOUNDATION_NAV.map((item) => ({
-      ...item,
-      description: MDS_PAGE_CONTENT[item.id]?.intro ?? "",
-    }))
-    : MDS_PROJECT_NAV.map((item) => ({
-      ...item,
-      id: item.id,
-    }));
+    : [{ id: activeId, title: "Overview", comingSoon: isComingSoonPage }];
   const handleSectionJump = (event, sectionId) => {
     event.preventDefault();
     document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   return (
-    <main className="mds-project" aria-label="MaxPreps Design System project">
+    <main ref={project} className="mds-project" aria-label="MaxPreps Design System project">
       <button
         type="button"
         className="graystone-home-button mds-project-home-button"
@@ -2646,7 +2794,7 @@ function MdsProjectPage({ currentPage, onNavigate, onExit }) {
       </button>
 
       <header className="mds-project-header">
-        <button type="button" className="mds-project-header__brand" onClick={() => onNavigate("mds-foundations-brand")}>
+        <button type="button" className="mds-project-header__brand" onClick={() => onNavigate("mds-foundations")}>
           <MaxPrepsWordmark fill="#E10500" />
           <span>MDS</span>
         </button>
@@ -2667,17 +2815,19 @@ function MdsProjectPage({ currentPage, onNavigate, onExit }) {
             </button>
           ))}
         </nav>
+        <MdsSearch entries={MDS_SEARCH_ENTRIES} onNavigate={onNavigate} />
       </header>
 
       <div className="mds-project-layout">
         <aside className="mds-project-sidebar" aria-label="MDS side navigation">
-          <div>
+          <div className="mds-sidebar-components">
             <span>{sidebarTitle}</span>
             {sidebarSubPages.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 className={`${activeId === item.id ? "is-active" : ""}${item.comingSoon ? " is-disabled" : ""}`}
+                aria-current={activeId === item.id ? "page" : undefined}
                 disabled={item.comingSoon}
                 onClick={() => {
                   if (!item.comingSoon) onNavigate(item.id);
@@ -2688,7 +2838,7 @@ function MdsProjectPage({ currentPage, onNavigate, onExit }) {
               </button>
             ))}
           </div>
-          <div>
+          {page.sections.length > 0 && <div className="mds-sidebar-sections">
             <span>On this page</span>
             {isComingSoonPage ? (
               <button type="button" className="is-disabled" disabled>
@@ -2697,46 +2847,30 @@ function MdsProjectPage({ currentPage, onNavigate, onExit }) {
             ) : page.sections.map((section) => (
               <a key={section.id} href={`#${section.id}`} onClick={(event) => handleSectionJump(event, section.id)}>{section.title}</a>
             ))}
-          </div>
+          </div>}
         </aside>
 
         <section className="mds-project-content" aria-labelledby="mds-page-title">
-          <div className="mds-project-hero">
-            {isComingSoonPage ? <p className="mds-coming-soon-label">Coming soon</p> : null}
+          <header className="mds-docs-intro">
             <h1 id="mds-page-title">{page.title}</h1>
-            <span>{page.intro}</span>
-          </div>
-
-          {isBrandPage && !isComingSoonPage ? (
-            <div className="mds-project-overview-grid mds-project-logo-grid" aria-label="MaxPreps logo assets">
-              {MDS_MAXPREPS_LOGOS.map((logo) => (
-                <article key={logo.file} className={`mds-project-logo-card mds-project-logo-card--${logo.theme} mds-project-logo-card--${logo.kind}`}>
-                  <img src={`${import.meta.env.BASE_URL}mds/logos/${logo.file}`} alt={logo.title} />
-                  <strong>{logo.title}</strong>
-                </article>
-              ))}
-            </div>
-          ) : !isComingSoonPage && !isColorsPage && !isTypePage && !isMotifsPage && !isPhotographyPage && !isComponentsPage ? (
-            <div className="mds-project-overview-grid">
-              {overviewItems.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className={activeId === item.id ? "is-active" : ""}
-                  onClick={() => onNavigate(item.id)}
-                >
-                  <strong>{item.title}</strong>
-                  <p>{item.description}</p>
-                </button>
-              ))}
-            </div>
-          ) : null}
+            <p>{page.intro}</p>
+          </header>
 
           {isComingSoonPage ? (
             <div className="mds-coming-soon-panel">
               <strong>Coming soon</strong>
               <p>This MDS page has not been designed yet. It is intentionally disabled until the page direction is defined.</p>
             </div>
+          ) : isFoundationsOverview ? (
+            <MdsFoundationsOverview />
+          ) : isLogoPage ? (
+            <MdsLogoContent />
+          ) : isResourcesPage ? (
+            <MdsResourcesContent />
+          ) : activeId === "mds-foundations-spacing" ? (
+            <MdsTokenScaleContent kind="spacing" />
+          ) : activeId === "mds-foundations-radius" ? (
+            <MdsTokenScaleContent kind="radius" />
           ) : isColorsPage ? (
             <MdsColorsContent />
           ) : isTypePage ? (
