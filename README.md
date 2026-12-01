@@ -22,3 +22,8 @@ npm run build
 ```
 
 Build output goes to `dist/`.
+
+GitHub Pages deploys the compiled MPI release from `site/` on
+`codex/mpi-static-site`. Build the release in a checkout with access to the
+design system packages. Publish only the browser assets, then run **Deploy
+Static Site** from `main` in GitHub Actions.
