@@ -1269,6 +1269,12 @@ function ProjectsPage({ onOpenProject }) {
       description: "A Phaser 3 high school football runner prototype with MaxPreps-inspired branding, live ticker, HUD, spirit meter, and end-game badges.",
       action: () => onOpenProject("maxpreps-gameday-rush"),
     },
+    {
+      title: "MaxPreps GameSpace",
+      meta: "Project #5 / 3D prototype",
+      description: "Explore MaxPreps high school sports coverage in 3D.",
+      action: () => window.location.assign(`${import.meta.env.BASE_URL}projects/maxpreps-gamespace/`),
+    },
   ];
 
   return (
