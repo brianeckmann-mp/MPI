@@ -1,4 +1,4 @@
-import{DialogClose as t,DialogRoot as S,DialogTrigger as D,DialogPortal as M,DialogTitle as T,DialogDescription as C}from"./Dialog.impl-LKKQ47OD-CEy32qTs.js";import{D as A,a as $,b as B}from"./chunk-65MOFL5F-DSsdWLwE.js";import{j as o,h as l,F as R,f as F,g as a,T as p}from"./main-D9Av7VSo.js";import"./chunk-HRZOY4YX-CWBcgebF.js";import"./modulepreload-polyfill-B5Qt9EMX.js";import"./_commonjsHelpers-CqkleIqs.js";var d=e=>`
+import{DialogClose as t,DialogRoot as S,DialogTrigger as D,DialogPortal as M,DialogTitle as T,DialogDescription as C}from"./Dialog.impl-LKKQ47OD-CmPLmQ9z.js";import{D as A,a as $,b as B}from"./chunk-65MOFL5F-BJXEylI-.js";import{j as o,h as l,F as R,f as F,g as a,T as p}from"./main-BZKvWWnP.js";import"./chunk-HRZOY4YX-tED1JUgD.js";import"./modulepreload-polyfill-B5Qt9EMX.js";import"./_commonjsHelpers-CqkleIqs.js";var d=e=>`
   &[data-size="${e}"] {
     --modal-popup-size-cap: var(--modal-popup-size-${e});
   }
