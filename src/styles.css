@@ -1666,6 +1666,15 @@ select {
   line-height: 1.6;
 }
 
+.scene--projects {
+  height: auto;
+  scroll-snap-align: none;
+}
+
+.scene--projects .scene__inner {
+  height: auto;
+}
+
 .projects-page {
   width: min(100%, 60rem);
   display: grid;
